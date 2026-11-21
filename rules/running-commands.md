@@ -62,5 +62,10 @@ background.
 - Do not start a second long job while a slow one is running unless they are
   independent and the machine has room for both. Concurrent `rs` builds wait
   for each other.
+- Stop only processes you started yourself: note the PID when you start a run
+  (`cmd & echo $!`, or the PID the harness reports) and stop it by that PID.
+  Never stop processes by name, pattern, or port (`pkill`, `killall`, a
+  `pgrep` result passed to `kill`): another session may be running the same
+  binary.
 - Measure the duration (from the `__START` and `__EXIT` markers, `time`, or
   `Measure-Command`) and state it next to the estimate.
