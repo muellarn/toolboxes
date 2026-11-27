@@ -86,9 +86,18 @@ If the second run is slow or recompiles crates, something in the environment
 differs between runs; `rs` already starts cargo with a fixed environment, so
 check that `~/.rust-tools/.cargo/config.toml` and `Cargo.lock` are unchanged.
 
-## 6. Create the Python tool venv on Windows
+## 6. Create the Python tool venv
 
-In cmd (in PowerShell write `$env:USERPROFILE` instead of `%USERPROFILE%`);
+On Linux (not WSL):
+
+    python3 -m venv ~/.venv-tools
+    ~/.venv-tools/bin/python -m pip install --upgrade pip
+    cp ~/.rust-tools/python/requirements.txt ~/.venv-tools/requirements.txt
+    ~/.venv-tools/bin/python -m pip install -r ~/.venv-tools/requirements.txt
+
+Windows-only packages carry the marker `; sys_platform == "win32"` and are skipped.
+
+On Windows, in cmd (in PowerShell write `$env:USERPROFILE` instead of `%USERPROFILE%`);
 the requirements file is read from the WSL checkout:
 
     py -3 -m venv %USERPROFILE%\.venv-tools
