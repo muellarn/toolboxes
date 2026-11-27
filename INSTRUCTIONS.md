@@ -72,9 +72,11 @@ machine's values first:
   `tb` or `rs`, never with `grep`/`sed`/`awk` or other regex matching, even for
   a quick look. Only `head`/`wc` to peek at raw bytes or line counts are fine.
 - **Python is the exception and limited to this closed list**, where its
-  libraries are clearly better: Word and PowerPoint; PDF of any kind (reading,
+  libraries are clearly better: Office documents (Word, PowerPoint, OpenDocument,
+  RTF) and converting them (to Markdown, HTML or other formats); PDF of any kind (reading,
   creating, editing, forms); editing existing Excel files; mail files (`.msg`,
-  `.eml`); OCR; plots; machine learning and statistics; LLM SDKs; on Windows
+  `.eml`); OCR; plots; machine learning, statistics and scientific computing (scipy,
+  sympy); LLM SDKs; on Windows
   also Windows-specific work (COM, WMI, clipboard, GUI automation), which Rust
   cannot do when it runs in WSL. Reading Excel files and writing new ones stays
   with Rust (calamine reads, rust_xlsxwriter only creates new files).
