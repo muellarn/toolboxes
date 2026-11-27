@@ -14,7 +14,7 @@ libraries are clearly better.
 | `src/lib.rs` | Library `tb`: precompiled wrappers for slow-to-compile calls (`tb::img`) |
 | `src/bin/tb.rs` | Precompiled `tb` tool: JSON/YAML/TOML/CSV/Excel inspection and conversion, counting, directory sizes, watching the log of a background run |
 | `.cargo/config.toml` | mold linker for faster builds |
-| `python/requirements.txt` | Package list of the Python tool venv on Windows |
+| `python/requirements.txt` | Package list of the Python tool venv (Linux and Windows; Windows-only packages carry a platform marker) |
 | `backup.sh` | Copies the Python list here, commits and pushes |
 
 To set up a machine, give an agent this repository and ask it to follow
