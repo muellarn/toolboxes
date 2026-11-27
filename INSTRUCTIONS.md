@@ -71,13 +71,26 @@ machine's values first:
 - Structured data (JSON, CSV, XML, TOML, YAML) is always read with a parser in
   `tb` or `rs`, never with `grep`/`sed`/`awk` or other regex matching, even for
   a quick look. Only `head`/`wc` to peek at raw bytes or line counts are fine.
-- Use Python only where its libraries are clearly better: Word and PowerPoint,
-  PDF of any kind (reading, creating, editing, forms), editing existing Excel
-  files, mail files (`.msg`, `.eml`), OCR, plots, machine learning and
-  statistics, LLM SDKs, and Windows-specific work (COM, WMI, clipboard, GUI
-  automation), which Rust cannot do because it runs in WSL. Reading Excel files
-  and writing new ones stays with Rust (calamine reads, rust_xlsxwriter only
-  creates new files). Decide by library quality, not by habit or script length.
+- **Python is the exception and limited to this closed list**, where its
+  libraries are clearly better: Word and PowerPoint; PDF of any kind (reading,
+  creating, editing, forms); editing existing Excel files; mail files (`.msg`,
+  `.eml`); OCR; plots; machine learning and statistics; LLM SDKs; on Windows
+  also Windows-specific work (COM, WMI, clipboard, GUI automation), which Rust
+  cannot do when it runs in WSL. Reading Excel files and writing new ones stays
+  with Rust (calamine reads, rust_xlsxwriter only creates new files).
+- Everything else is Rust or `tb`, also work that looks like a typical Python
+  job: parsing JSON, JSONL, CSV or YAML; analysing logs and transcripts;
+  replaying, comparing or reconstructing file contents; walking directories;
+  text and regex work; HTTP; SQLite; checks and one-liners.
+- None of these is a reason for Python: it is quicker to write, habit, "only a
+  few lines", an inline `python3 -c` or heredoc being at hand, an example found
+  in Python, or a missing crate. Never use the system `python3` for ad-hoc work
+  (no `python3 -c`, `python3 -I -`, heredocs, or `-m json.tool`; `tb json`
+  replaces the last).
+- Before the first Python call of a task, name the list entry in one sentence
+  ("Python: filling a PDF form"). If no entry fits, write it in Rust.
+- A project's own Python code (its tests, its `.venv/`) is not ad-hoc work and
+  is run with that project's interpreter.
 - A missing crate is no reason for Python. If `~/.rust-tools/Cargo.toml` lacks
   the crate you need, add it (see "Extend" below), continue in Rust, back up the
   change as described above, and mention the addition in your report.
