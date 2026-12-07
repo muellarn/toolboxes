@@ -71,16 +71,16 @@ artifacts that have to be rebuilt.
 
 In WSL, run this twice; the second run must take well under 0.1 s:
 
-    time ~/.local/bin/rs -e 'println!("{}", serde_json::json!({"ok": true}))'
+    time ~/.local/bin/rs ~/.rust-tools/selftest.rs
 
-Then check the precompiled tool and library:
+It prints `{"ok":true}` and the size of a small PNG, which exercises a
+precompiled crate and the toolbox library. Then check the precompiled tool:
 
     echo '{"ok": true}' | ~/.local/bin/tb json -p /ok
-    ~/.local/bin/rs -e 'println!("{}", tb::img::encode(&image::DynamicImage::new_rgb8(2, 2), image::ImageFormat::Png)?.len())'
 
 From Windows (Git Bash; PowerShell needs no `MSYS_NO_PATHCONV`):
 
-    MSYS_NO_PATHCONV=1 wsl.exe -e <WSL_HOME>/.local/bin/rs -e 'println!("ok")'
+    MSYS_NO_PATHCONV=1 wsl.exe -e <WSL_HOME>/.local/bin/rs <WSL_HOME>/.rust-tools/selftest.rs
 
 If the second run is slow or recompiles crates, something in the environment
 differs between runs; `rs` already starts cargo with a fixed environment, so
