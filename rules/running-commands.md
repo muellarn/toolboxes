@@ -23,6 +23,10 @@ background.
   sentence how long it should take and what drives that (requests, files, rows,
   build time), then give it a matching timeout, not padded far beyond the
   estimate, or run it in the background so the wait can be extended.
+- Estimate before the run, not during it. When the estimate is above about 30
+  seconds, first check whether a simpler or faster way gives the same result
+  (a `tb` command, a smaller input, a better algorithm, fewer requests) and
+  rewrite the command or script. Run it only then.
 - Never give the 5-second default to `rs` builds, `cargo`, the first `wsl.exe`
   call of a session (WSL may have to start), or network commands (`git fetch`
   or `push`, `gh`, downloads); give them a realistic timeout.

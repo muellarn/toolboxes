@@ -45,10 +45,24 @@ machine's values first:
   3. Run `~/.rust-tools/backup.sh "<conventional commit title>"` in WSL. It
      stages everything, commits, and pushes directly to `main`.
 
+### No inline scripts: write the file, estimate, then run
+
+- Inline code is forbidden in every language: no `rs -e`, no `python -c`, no
+  heredoc or script on stdin, no `bash -c`/`sh -c` script, and no loop or
+  multi-step pipeline typed into the command line. Write every script to a
+  file first, in the place named above.
+- Only very small commands run directly: the simple single commands listed
+  under "Choosing Rust or Python", a `tb` call, and running a script file.
+  When unsure, write a file.
+- Before running the file, estimate its run time as described in "Running
+  commands". If it would run too long or is more complicated than the task
+  needs, and a shorter or faster way gives the same result, rewrite the file
+  first. Run it only then.
+
 ### Choosing Rust or Python
 
-- Rust is the default, including one-off scripts, quick inspections, one-liners
-  (`rs -e`), and single files on the Windows side (read through `/mnt/c/...`
+- Rust is the default, including one-off scripts, quick inspections, and
+  single files on the Windows side (read through `/mnt/c/...`
   with buffered or whole-file I/O). It compiles in 1–2.5 s, runs faster, and
   the compiler catches errors before a long run.
 - Rust or `tb` also replaces shell pipelines and loops (`grep | sed | awk`,
@@ -58,7 +72,7 @@ machine's values first:
   single commands stay as they are (`ls`, `cat`/`head` of a small file,
   `mkdir`, `cp`, `mv`, `rm`, `git`, `df`, `du`, one `grep` or `find`), as do the
   agent's dedicated search, read, and edit tools; several independent ones may
-  share one call. When unsure, use `rs -e`.
+  share one call. When unsure, write an `rs` script.
 - For common cases use the precompiled `tb` first; it starts instantly:
   `tb json` (pretty-print, `-p /json/pointer`, `-k` keys or length; also JSON5,
   YAML, TOML), `tb conv FILE --to json|yaml|toml|csv`, `tb csv FILE` (columns,
@@ -83,7 +97,7 @@ machine's values first:
 - Everything else is Rust or `tb`, also work that looks like a typical Python
   job: parsing JSON, JSONL, CSV or YAML; analysing logs and transcripts;
   replaying, comparing or reconstructing file contents; walking directories;
-  text and regex work; HTTP; SQLite; checks and one-liners.
+  text and regex work; HTTP; SQLite; quick checks.
 - None of these is a reason for Python: it is quicker to write, habit, "only a
   few lines", an inline `python3 -c` or heredoc being at hand, an example found
   in Python, or a missing crate. Never use the system `python3` for ad-hoc work
@@ -110,10 +124,7 @@ machine's values first:
   (`~/.local/bin/rs`) copies a single-file script into it, builds it with the
   `script` profile (release, incremental, mold linker), and runs it in the
   caller's working directory.
-- Run in WSL: `rs script.rs [args]`, or `rs -e 'code'` for a snippet that becomes
-  the body of `fn main() -> anyhow::Result<()>` (`Context`, `Result`, `bail` are
-  imported). The wrapper appends `Ok(())` itself; ending the snippet with
-  `Ok(())` fails with error E0282.
+- Run in WSL: `rs script.rs [args]`.
 - From Windows: `wsl.exe -e <WSL_HOME>/.local/bin/rs <script> [args]`, and the
   same for `tb`. In Git Bash prefix `MSYS_NO_PATHCONV=1`, otherwise `/home/...`
   and `/mnt/...` arguments are rewritten to Windows paths. A Windows script path
@@ -174,7 +185,7 @@ machine's values first:
 
 - Interpreter: `<WIN_HOME>\.venv-tools\Scripts\python.exe`
   (from WSL: `<WIN_HOME_WSL>/.venv-tools/Scripts/python.exe`).
-  Run short snippets inline with `python.exe -c "..."`.
+  Run script files with `python.exe script.py [args]`.
 - Usable directly (full list in `<WIN_HOME>\.venv-tools\requirements.txt`):
   - Excel/Office: openpyxl, xlsxwriter, xlrd, pyxlsb, xlwings, python-docx,
     python-pptx, odfpy, mammoth, extract-msg, markitdown, pypandoc_binary
